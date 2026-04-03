@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineSearch 🎬</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="webicon.png"> <!-- website icon -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1 class="logo">CINE<span>SEARCH</span></h1>
+      <p class="tagline">Every film. One search.</p>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search for a movie..."
+          autocomplete="off"
+        />
+        <button id="searchBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Quick genre chips -->
+      <div class="chip-row">
+        <button class="chip" data-query="action">Action</button>
+        <button class="chip" data-query="comedy">Comedy</button>
+        <button class="chip" data-query="horror">Horror</button>
+        <button class="chip" data-query="romance">Romance</button>
+        <button class="chip" data-query="sci-fi">Sci-Fi</button>
+        <button class="chip" data-query="thriller">Thriller</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- Status / loader -->
+    <div id="statusMsg" class="status hidden"></div>
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Fetching films…</p>
+    </div>
+
+    <!-- Results count + sort -->
+    <div id="resultsHeader" class="results-header hidden">
+      <span id="resultsCount"></span>
+      <select id="sortSelect">
+        <option value="none">Sort by…</option>
+        <option value="rating">Highest Rated</option>
+        <option value="year">Newest First</option>
+        <option value="title">A → Z</option>
+      </select>
+    </div>
+
+    <!-- Movie grid -->
+    <section id="moviesGrid" class="movies-grid"></section>
+
+    <!-- Trending / default state -->
+    <section id="trendingSection">
+      <h2 class="section-title">🔥 Trending Now</h2>
+      <div id="trendingGrid" class="movies-grid"></div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Data from <a href="https://www.omdbapi.com/" target="_blank">OMDb API</a> · Built by Alongkrit</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
